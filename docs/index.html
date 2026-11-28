@@ -8,7 +8,7 @@
       name="description"
       content="A public, append-only directory of job postings from company ATS boards and other open sources."
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <header class="top">
@@ -63,8 +63,32 @@
         Posted after
         <input id="posted" type="date" />
       </label>
+      <label>
+        Pay cutoff
+        <input id="cutoff" type="number" min="0" step="1000" placeholder="Annual USD floor" />
+      </label>
       <button type="button" id="clear">Reset</button>
     </form>
+
+    <aside class="linkedin" id="linkedin">
+      <p>
+        <strong>Connect your LinkedIn?</strong>
+        If you agree, import the Connections.csv and Positions.csv from your own LinkedIn data download.
+        This page does not scrape LinkedIn. The file stays in this browser.
+        Select a job to see up to two connections who list that company now, ranked by months your
+        employment dates overlapped when those dates are in the file.
+      </p>
+      <div class="li-actions">
+        <button type="button" id="li-yes">Yes, import my export</button>
+        <button type="button" id="li-no" class="secondary">No</button>
+      </div>
+      <div id="li-upload" hidden>
+        <label>Connections.csv <input id="li-connections" type="file" accept=".csv,text/csv" /></label>
+        <label>Positions.csv, your roles <input id="li-positions" type="file" accept=".csv,text/csv" /></label>
+      </div>
+      <p id="li-status" class="li-status"></p>
+      <div id="network"></div>
+    </aside>
 
     <p class="match" id="match"></p>
     <div class="table-wrap">
@@ -87,9 +111,9 @@
     <footer>
       <p>
         Counts are deduplicated jobs unless a figure says postings. A posting drops out of this open list when its
-        source board no longer returns it. History stays in the SQLite database.
+        source board no longer returns it. History stays in the Parquet archive. Pay marked “est.” is inferred from similar roles, not an offer.
       </p>
     </footer>
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
   </body>
 </html>

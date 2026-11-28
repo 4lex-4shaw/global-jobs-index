@@ -127,6 +127,35 @@ button {
   color: var(--muted);
   font-size: 14px;
 }
+.est {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f3e6c8;
+  color: #6d4c1d;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.linkedin {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.linkedin p { margin: 0 0 10px; }
+.li-actions, #li-upload { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+button.secondary { background: transparent; color: var(--ink); }
+.li-status { color: var(--muted); margin-top: 8px; }
+tr.selected { background: #f4efe4; }
+.network-card { margin-top: 8px; }
+.network-card h2 { font-size: 15px; margin: 0 0 6px; }
 
 .table-wrap {
   background: var(--card);
