@@ -9,7 +9,9 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    # The pull stops starting boards at 80 minutes and gives in-flight
+    # boards 25 more minutes. The rest of the job is export plus commit.
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,16 +19,16 @@ jobs:
           python-version: "3.12"
       - name: Install DuckDB
         run: pip install -r requirements.txt
-      - name: Pull public ATS boards
+      - name: Pull the next slice of boards
         env:
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_USER_AGENT: ${{ secrets.USAJOBS_USER_AGENT }}
-        run: python3 -m jobdir run --resume
+        run: python3 -m jobdir run --budget-minutes 80 --grace-minutes 25 --state data/refresh_state.json
       - name: Commit parquet history and dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/parquet data/boards.yaml data/boards.csv docs/data
+          git add data/parquet data/boards.yaml data/boards.csv data/refresh_state.json docs/data
           if git diff --staged --quiet; then
             echo "No data changes"
           else

@@ -191,7 +191,7 @@ The user-agent must be the email address USAJobs asks for. Without either variab
 ### GitHub Actions
 
 - `.github/workflows/test.yml` runs the unit tests.
-- `.github/workflows/refresh.yml` runs the ATS pull daily at 06:30 UTC (timeout 330 minutes) and commits `data/parquet` plus `docs/data`. Unchanged listings do not append a second payload, so the commit stays bounded. Optional secrets: `USAJOBS_API_KEY`, `USAJOBS_USER_AGENT`. Resume a local run with `python3 -m jobdir run --resume`.
+- `.github/workflows/refresh.yml` runs daily at 06:30 UTC. It stops starting new boards after 80 minutes, waits up to 25 minutes for boards already in flight, then exports and commits (job timeout 200 minutes). Fast boards are pulled every run, alongside a slice of Workday. Workday resumes from `data/refresh_state.json`, and the cursor does not skip a board whose fetch was abandoned. Tokens that 404 or 403 are skipped for 7 days; rate limits back off for 1 day. A board is marked closed only when that run finished a complete pull of it, so a partial run never closes jobs on boards it did not pull. Optional secrets: `USAJOBS_API_KEY`, `USAJOBS_USER_AGENT`.
 - `.github/workflows/pages.yml` deploys `docs/` to GitHub Pages. In the repo settings, set Pages to GitHub Actions.
 
 ## Dashboard

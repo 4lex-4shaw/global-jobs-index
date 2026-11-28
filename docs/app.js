@@ -143,6 +143,15 @@ function workplaceLabel(job) {
   return "";
 }
 
+function latestPostedDay(jobs) {
+  let latest = "";
+  for (const job of jobs) {
+    const day = (job.posted_at || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day > latest) latest = day;
+  }
+  return latest;
+}
+
 function priorBusinessDayISO(now = new Date()) {
   const formatted = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York",
@@ -167,8 +176,18 @@ function applyDefaultFilters() {
   $("workplace").value = "";
   $("country").value = "United States";
   $("sector").value = "";
-  $("posted").value = priorBusinessDayISO();
   $("cutoff").value = "";
+  const prior = priorBusinessDayISO();
+  const latest = latestPostedDay(state.jobs);
+  state.postedFallback = "";
+  state.postedFallbackDate = "";
+  if (latest && latest < prior) {
+    $("posted").value = latest;
+    state.postedFallbackDate = latest;
+    state.postedFallback = `No postings are dated on or after ${prior}, the previous business day. Showing jobs posted on or after ${latest}, the latest date in this snapshot.`;
+  } else {
+    $("posted").value = prior;
+  }
 }
 
 function readFilters() {
@@ -223,6 +242,11 @@ function applyFilters() {
     return bv - av;
   });
   state.page = 1;
+  const note = $("posted-note");
+  if (note) {
+    note.textContent =
+      state.postedFallback && $("posted").value === state.postedFallbackDate ? state.postedFallback : "";
+  }
   writeFilters();
   renderRows();
 }

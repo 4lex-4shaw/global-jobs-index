@@ -78,6 +78,7 @@ def cmd_run(args) -> int:
             info = export_parquet(store, args.parquet)
             print(f"flush after {done_boards} boards bytes={info['bytes']}", flush=True)
 
+        budget = args.budget_minutes * 60 if args.budget_minutes else None
         stats = run_pipeline(
             store,
             boards,
@@ -85,9 +86,20 @@ def cmd_run(args) -> int:
             cc_records=args.cc_records,
             checkpoint=args.checkpoint,
             resume=args.resume,
-            on_batch=_flush,
+            # A budgeted refresh exports once, at the end. Mid-run parquet
+            # rewrites would spend the budget on export instead of fetching.
+            on_batch=None if budget else _flush,
             batch_size=args.flush_every,
+            budget_seconds=budget,
+            grace_seconds=args.grace_minutes * 60,
+            state_path=args.state or None,
         )
+        if stats.get("stopped_early"):
+            print(
+                f"stopped early after {stats.get('elapsed_seconds')}s "
+                f"with {stats.get('boards_pulled')} boards recorded; unpulled boards were not closed",
+                flush=True,
+            )
         published = _publish(store, args, stats)
         store.vacuum()
     finally:
@@ -223,6 +235,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--resume", action="store_true", help="Skip boards already recorded in the checkpoint")
     run.add_argument("--checkpoint", default=str(BOARD_CHECKPOINT))
     run.add_argument("--flush-every", type=int, default=1000)
+    run.add_argument("--budget-minutes", type=float, default=0, help="Stop starting new boards after this many minutes and still export")
+    run.add_argument("--grace-minutes", type=float, default=40, help="How long in-flight boards may finish after the budget")
+    run.add_argument("--state", default="", help="Refresh cursor JSON. Workday resumes from it; dead tokens are skipped")
     run.set_defaults(func=cmd_run)
 
     export = sub.add_parser("export", help="Rebuild docs/data from the database")
