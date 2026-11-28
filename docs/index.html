@@ -8,7 +8,7 @@
       name="description"
       content="A public, append-only directory of job postings from company ATS boards and other open sources."
     />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <header class="top">
@@ -28,7 +28,11 @@
     <form class="filters" id="filters">
       <label>
         Search
-        <input id="q" type="search" placeholder="Title, company, or location" autocomplete="off" />
+        <input id="q" type="search" placeholder="Title or company" autocomplete="off" />
+      </label>
+      <label>
+        Location
+        <input id="location" type="search" placeholder="New York City" autocomplete="off" />
       </label>
       <label>
         Company
@@ -86,6 +90,6 @@
         source board no longer returns it. History stays in the SQLite database.
       </p>
     </footer>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
 const PAGE = 50;
+const FILTER_IDS = ["q", "company", "location", "source", "workplace", "country", "sector", "posted"];
 const state = { jobs: [], stats: null, page: 1, filtered: [] };
 
 const $ = (id) => document.getElementById(id);
@@ -30,16 +31,43 @@ function workplaceLabel(job) {
   return "";
 }
 
+function priorBusinessDayISO(now = new Date()) {
+  const formatted = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  const [year, month, day] = formatted.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  date.setUTCDate(date.getUTCDate() - 1);
+  while (date.getUTCDay() === 0 || date.getUTCDay() === 6) {
+    date.setUTCDate(date.getUTCDate() - 1);
+  }
+  return date.toISOString().slice(0, 10);
+}
+
+function applyDefaultFilters() {
+  $("q").value = "";
+  $("company").value = "";
+  $("location").value = "New York City";
+  $("source").value = "";
+  $("workplace").value = "";
+  $("country").value = "United States";
+  $("sector").value = "";
+  $("posted").value = priorBusinessDayISO();
+}
+
 function readFilters() {
   const params = new URLSearchParams(location.search);
-  for (const id of ["q", "company", "source", "workplace", "country", "sector", "posted"]) {
-    if (params.get(id)) $(id).value = params.get(id);
+  for (const id of FILTER_IDS) {
+    if (params.has(id)) $(id).value = params.get(id);
   }
 }
 
 function writeFilters() {
   const params = new URLSearchParams();
-  for (const id of ["q", "company", "source", "workplace", "country", "sector", "posted"]) {
+  for (const id of FILTER_IDS) {
     if ($(id).value) params.set(id, $(id).value);
   }
   const next = params.toString();
@@ -49,6 +77,7 @@ function writeFilters() {
 function applyFilters() {
   const q = $("q").value.trim().toLowerCase();
   const company = $("company").value.trim().toLowerCase();
+  const locationQuery = $("location").value.trim().toLowerCase();
   const source = $("source").value;
   const workplace = $("workplace").value;
   const country = $("country").value;
@@ -56,13 +85,17 @@ function applyFilters() {
   const posted = $("posted").value;
   state.filtered = state.jobs.filter((job) => {
     if (company && !(job.company || "").toLowerCase().includes(company)) return false;
+    if (locationQuery) {
+      const place = `${job.location || ""} ${job.city || ""} ${job.region || ""}`.toLowerCase();
+      if (!place.includes(locationQuery)) return false;
+    }
     if (source && !(job.sources || []).includes(source)) return false;
     if (workplace && job.workplace !== workplace) return false;
     if (country && job.country !== country) return false;
     if (sector && (job.sector || "other") !== sector) return false;
     if (posted && (!job.posted_at || job.posted_at < posted)) return false;
     if (q) {
-      const blob = `${job.title || ""} ${job.company || ""} ${job.location || ""} ${job.city || ""} ${job.country || ""}`.toLowerCase();
+      const blob = `${job.title || ""} ${job.company || ""} ${job.department || ""}`.toLowerCase();
       if (!blob.includes(q)) return false;
     }
     return true;
@@ -188,10 +221,11 @@ async function main() {
   const parts = await Promise.all(shards.map((path) => fetch(path).then((res) => res.json())));
   state.jobs = parts.flatMap((part) => part.jobs || []);
   renderStats();
+  applyDefaultFilters();
   readFilters();
   applyFilters();
   let timer = 0;
-  for (const id of ["q", "company"]) {
+  for (const id of ["q", "company", "location"]) {
     $(id).addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(applyFilters, 120);
@@ -201,7 +235,7 @@ async function main() {
     $(id).addEventListener("change", applyFilters);
   }
   $("clear").onclick = () => {
-    for (const id of ["q", "company", "source", "workplace", "country", "sector", "posted"]) $(id).value = "";
+    applyDefaultFilters();
     applyFilters();
   };
 }
