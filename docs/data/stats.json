@@ -1,160 +1,160 @@
 {
-  "generated_at": "2026-11-30T21:22:10+00:00",
-  "open_jobs": 776700,
-  "closed_jobs": 44335,
-  "open_postings": 881461,
-  "closed_postings": 57367,
-  "companies": 11713,
-  "countries": 207,
-  "observations": 542263,
-  "with_pay": 27754,
-  "remote_jobs": 53313,
+  "generated_at": "2026-12-02T04:05:02+00:00",
+  "open_jobs": 777817,
+  "closed_jobs": 50392,
+  "open_postings": 881140,
+  "closed_postings": 65215,
+  "companies": 11695,
+  "countries": 206,
+  "observations": 259656,
+  "with_pay": 27762,
+  "remote_jobs": 53447,
   "postings_by_source": {
-    "workday": 589069,
-    "greenhouse": 136807,
-    "workable": 53694,
-    "ashby": 47544,
-    "recruitee": 17647,
-    "smartrecruiters": 11789,
-    "personio": 8969,
-    "rippling": 8291,
-    "lever": 7651
+    "workday": 589110,
+    "greenhouse": 136625,
+    "workable": 53728,
+    "ashby": 47446,
+    "recruitee": 17602,
+    "smartrecruiters": 11778,
+    "personio": 8942,
+    "rippling": 8279,
+    "lever": 7630
   },
   "jobs_by_sector": {
-    "other": 688904,
-    "health": 40898,
-    "tech": 24280,
-    "crypto": 10064,
-    "industrial": 5028,
-    "fintech": 4587,
-    "trading": 2379,
-    "markets": 560
+    "other": 689629,
+    "health": 40911,
+    "tech": 24614,
+    "crypto": 10076,
+    "industrial": 5001,
+    "fintech": 4640,
+    "trading": 2382,
+    "markets": 564
   },
   "top_countries": [
     {
       "country": "United States",
-      "jobs": 247879
+      "jobs": 248866
     },
     {
       "country": "United Kingdom",
-      "jobs": 15881
+      "jobs": 15741
     },
     {
       "country": "Canada",
-      "jobs": 14268
+      "jobs": 14357
     },
     {
       "country": "India",
-      "jobs": 12465
+      "jobs": 12459
     },
     {
       "country": "Germany",
-      "jobs": 12184
+      "jobs": 12222
     },
     {
       "country": "Netherlands",
-      "jobs": 8955
+      "jobs": 8939
     },
     {
       "country": "Singapore",
-      "jobs": 8478
+      "jobs": 8487
     },
     {
       "country": "France",
-      "jobs": 4868
+      "jobs": 4872
     },
     {
       "country": "China",
-      "jobs": 4072
+      "jobs": 4069
     },
     {
       "country": "Australia",
-      "jobs": 3869
+      "jobs": 3888
     },
     {
       "country": "Mexico",
-      "jobs": 3590
+      "jobs": 3603
     },
     {
       "country": "Japan",
-      "jobs": 3525
+      "jobs": 3539
     },
     {
       "country": "Philippines",
-      "jobs": 3506
+      "jobs": 3525
     },
     {
       "country": "Greece",
-      "jobs": 3016
+      "jobs": 3025
     },
     {
       "country": "Spain",
-      "jobs": 2971
-    },
-    {
-      "country": "Malaysia",
-      "jobs": 2807
+      "jobs": 2983
     },
     {
       "country": "Poland",
-      "jobs": 2802
+      "jobs": 2801
+    },
+    {
+      "country": "Malaysia",
+      "jobs": 2801
     },
     {
       "country": "Brazil",
-      "jobs": 2764
+      "jobs": 2763
     },
     {
       "country": "Thailand",
-      "jobs": 2463
+      "jobs": 2506
     },
     {
       "country": "Ireland",
-      "jobs": 2135
+      "jobs": 2111
     },
     {
       "country": "Italy",
-      "jobs": 2043
+      "jobs": 2037
     },
     {
       "country": "Saudi Arabia",
-      "jobs": 1875
+      "jobs": 1871
     },
     {
       "country": "United Arab Emirates",
-      "jobs": 1834
+      "jobs": 1842
     },
     {
       "country": "Taiwan",
-      "jobs": 1689
+      "jobs": 1686
     },
     {
       "country": "Portugal",
-      "jobs": 1644
+      "jobs": 1645
     },
     {
       "country": "Belgium",
-      "jobs": 1621
+      "jobs": 1617
     },
     {
       "country": "Indonesia",
-      "jobs": 1543
+      "jobs": 1545
     },
     {
       "country": "Colombia",
-      "jobs": 1512
+      "jobs": 1506
     },
     {
       "country": "South Korea",
-      "jobs": 1471
+      "jobs": 1482
     },
     {
       "country": "Switzerland",
-      "jobs": 1439
+      "jobs": 1452
     }
   ],
   "notable": {
-    "kalshi": 71,
-    "polymarket": 35
+    "kalshi": 70,
+    "polymarket": 36
   },
   "shards": [
     "data/shards/ashby-000.json",
