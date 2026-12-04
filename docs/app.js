@@ -5,9 +5,6 @@ const state = {
   stats: null,
   page: 1,
   filtered: [],
-  connections: null,
-  positions: [],
-  highlighted: null,
 };
 
 const FX_TO_USD = {
@@ -314,13 +311,13 @@ function renderRows() {
   const slice = state.filtered.slice(start, start + PAGE);
   $("match").textContent = `${state.filtered.length.toLocaleString()} matching jobs`;
   $("rows").innerHTML = slice
-    .map((job, index) => {
+    .map((job) => {
       const place = placeOf(job);
       const tag = workplaceLabel(job);
       const sources = (job.sources || []).join(", ");
       const pay = money(job);
       const est = job._payEstimated && pay ? `<span class="est">Estimate</span>` : "";
-      return `<tr data-i="${start + index}" class="${state.highlighted === job ? "selected" : ""}">
+      return `<tr>
         <td class="company">${escapeHtml(job.company || "")}</td>
         <td>${escapeHtml(job.title || "")}${tag ? `<span class="tag">${tag}</span>` : ""}</td>
         <td class="muted">${escapeHtml(place)}</td>
@@ -344,16 +341,6 @@ function renderRows() {
     state.page += 1;
     renderRows();
   };
-  document.querySelectorAll("#rows tr").forEach((row) => {
-    row.addEventListener("click", (event) => {
-      if (event.target.closest("a")) return;
-      const index = Number(row.dataset.i);
-      const job = state.filtered[index];
-      state.highlighted = job;
-      showNetwork(job);
-      renderRows();
-    });
-  });
 }
 
 function escapeHtml(value) {
@@ -365,207 +352,6 @@ function escapeHtml(value) {
 }
 function escapeAttr(value) {
   return escapeHtml(value).replaceAll("'", "&#39;");
-}
-
-function normCompany(value) {
-  return (value || "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\b(inc|llc|ltd|limited|corp|corporation|co|company|gmbh|plc)\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function companiesMatch(a, b) {
-  const left = normCompany(a);
-  const right = normCompany(b);
-  if (!left || !right) return false;
-  if (left === right) return true;
-  if (left.length < 4 || right.length < 4) return false;
-  return left.startsWith(right) || right.startsWith(left);
-}
-
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i += 1) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          cell += '"';
-          i += 1;
-        } else quoted = false;
-      } else cell += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (ch === "\n") {
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else if (ch !== "\r") cell += ch;
-  }
-  if (cell.length || row.length) {
-    row.push(cell);
-    rows.push(row);
-  }
-  if (!rows.length) return [];
-  const header = rows.shift().map((item) => item.trim());
-  return rows
-    .filter((items) => items.some((item) => item && item.trim()))
-    .map((items) => {
-      const record = {};
-      header.forEach((key, index) => {
-        record[key] = items[index] || "";
-      });
-      return record;
-    });
-}
-
-function parseLooseDate(value) {
-  if (!value) return null;
-  const trimmed = value.trim();
-  const named = trimmed.match(/^([A-Za-z]+)\s+(\d{4})$/);
-  if (named) {
-    const parsed = new Date(`${named[1]} 1, ${named[2]}`);
-    return Number.isNaN(parsed.getTime()) ? null : parsed;
-  }
-  if (/^\d{4}$/.test(trimmed)) return new Date(`${trimmed}-01-01`);
-  const parsed = new Date(trimmed);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
-function overlapMonths(startA, endA, startB, endB) {
-  if (!startA || !startB) return 0;
-  const start = Math.max(startA.getTime(), startB.getTime());
-  const end = Math.min((endA || new Date()).getTime(), (endB || new Date()).getTime());
-  if (end <= start) return 0;
-  return Math.round((end - start) / (1000 * 60 * 60 * 24 * 30.44));
-}
-
-function titleSimilarity(a, b) {
-  const tokens = (value) =>
-    new Set(
-      (value || "")
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter((token) => token.length > 2)
-    );
-  const left = tokens(a);
-  const right = tokens(b);
-  if (!left.size || !right.size) return 0;
-  let shared = 0;
-  for (const token of left) if (right.has(token)) shared += 1;
-  return shared / Math.max(left.size, right.size);
-}
-
-function field(record, names) {
-  for (const name of names) {
-    if (record[name]) return record[name];
-  }
-  return "";
-}
-
-function loadConnections(records) {
-  state.connections = records
-    .map((record) => ({
-      name: `${field(record, ["First Name"])} ${field(record, ["Last Name"])}`.trim(),
-      company: field(record, ["Company", "Company Name"]),
-      position: field(record, ["Position", "Title"]),
-      start: parseLooseDate(field(record, ["Started On", "Start Date"])),
-      end: parseLooseDate(field(record, ["Finished On", "End Date"])),
-    }))
-    .filter((person) => person.name && person.company);
-  $("li-status").textContent = `${state.connections.length.toLocaleString()} connections imported. Select a job to see the two strongest matches at that company.`;
-}
-
-function loadPositions(records) {
-  state.positions = records
-    .map((record) => ({
-      company: field(record, ["Company Name", "Company"]),
-      title: field(record, ["Title", "Position"]),
-      start: parseLooseDate(field(record, ["Started On", "Start Date"])),
-      end: parseLooseDate(field(record, ["Finished On", "End Date"])),
-    }))
-    .filter((role) => role.company && role.start);
-}
-
-function rankConnections(job) {
-  if (!state.connections) return { people: [], dated: false };
-  const matches = state.connections.filter((person) => companiesMatch(person.company, job.company));
-  const dated = matches.some((person) => person.start);
-  const ranked = matches
-    .map((person) => {
-      let months = 0;
-      if (person.start && state.positions.length) {
-        for (const role of state.positions) {
-          if (!companiesMatch(role.company, person.company) && !companiesMatch(role.company, job.company)) continue;
-          months += overlapMonths(role.start, role.end, person.start, person.end);
-        }
-      }
-      return { person, months, similarity: titleSimilarity(person.position, job.title) };
-    })
-    .sort((a, b) => b.months - a.months || b.similarity - a.similarity || a.person.name.localeCompare(b.person.name));
-  return { people: ranked.slice(0, 2), dated };
-}
-
-function showNetwork(job) {
-  const box = $("network");
-  if (!state.connections) {
-    box.innerHTML = `<p class="network-card">Selected <strong>${escapeHtml(job.company || "")}</strong>. Connect LinkedIn above to see two people from your export who list this company.</p>`;
-    return;
-  }
-  const { people, dated } = rankConnections(job);
-  if (!people.length) {
-    box.innerHTML = `<p class="network-card">No imported connection currently lists <strong>${escapeHtml(job.company || "")}</strong>.</p>`;
-    return;
-  }
-  const note = dated
-    ? "Ranked by months your employment dates overlapped."
-    : "The connections file has no employment dates, so this is not a measured overlap. The two names are the closest current titles at this company.";
-  box.innerHTML = `<div class="network-card"><h2>At ${escapeHtml(job.company || "")}</h2><p>${note}</p><ol>${people
-    .map((item) => {
-      const detail = item.months
-        ? `${item.months} months of dated overlap`
-        : "no dated overlap in the file";
-      return `<li><strong>${escapeHtml(item.person.name)}</strong>, ${escapeHtml(item.person.position || "role not listed")} · ${detail}</li>`;
-    })
-    .join("")}</ol></div>`;
-}
-
-async function readFile(input) {
-  const file = input.files && input.files[0];
-  if (!file) return "";
-  return file.text();
-}
-
-function wireLinkedIn() {
-  $("li-yes").onclick = () => {
-    $("li-upload").hidden = false;
-    $("li-status").textContent = "Import stays in this browser. Choose Connections.csv, and Positions.csv if you have it.";
-  };
-  $("li-no").onclick = () => {
-    $("linkedin").hidden = true;
-  };
-  $("li-connections").addEventListener("change", async (event) => {
-    const text = await readFile(event.target);
-    if (!text) return;
-    loadConnections(parseCsv(text));
-    if (state.highlighted) showNetwork(state.highlighted);
-  });
-  $("li-positions").addEventListener("change", async (event) => {
-    const text = await readFile(event.target);
-    if (!text) return;
-    loadPositions(parseCsv(text));
-    $("li-status").textContent = `${state.positions.length.toLocaleString()} of your roles loaded for overlap dates.`;
-    if (state.highlighted) showNetwork(state.highlighted);
-  });
 }
 
 async function main() {
@@ -598,7 +384,6 @@ async function main() {
     applyDefaultFilters();
     applyFilters();
   };
-  wireLinkedIn();
 }
 
 main();
