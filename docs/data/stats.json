@@ -1,115 +1,115 @@
 {
-  "generated_at": "2026-12-16T03:21:44+00:00",
-  "open_jobs": 782951,
-  "closed_jobs": 112426,
-  "open_postings": 876138,
-  "closed_postings": 145228,
-  "companies": 11599,
+  "generated_at": "2026-12-16T17:42:29+00:00",
+  "open_jobs": 783228,
+  "closed_jobs": 114952,
+  "open_postings": 875818,
+  "closed_postings": 148402,
+  "companies": 11587,
   "countries": 210,
-  "observations": 310341,
-  "with_pay": 28636,
-  "remote_jobs": 53574,
+  "observations": 298334,
+  "with_pay": 28624,
+  "remote_jobs": 53738,
   "postings_by_source": {
-    "workday": 590269,
-    "greenhouse": 133481,
-    "workable": 53162,
-    "ashby": 46554,
-    "recruitee": 17213,
-    "smartrecruiters": 10864,
-    "personio": 8859,
-    "rippling": 8268,
-    "lever": 7468
+    "workday": 590279,
+    "greenhouse": 133183,
+    "workable": 53136,
+    "ashby": 46731,
+    "recruitee": 17170,
+    "smartrecruiters": 10808,
+    "personio": 8837,
+    "rippling": 8249,
+    "lever": 7425
   },
   "jobs_by_sector": {
-    "other": 693101,
-    "health": 42638,
-    "tech": 24663,
-    "crypto": 10164,
-    "industrial": 4912,
-    "fintech": 4632,
-    "trading": 2322,
-    "markets": 519
+    "other": 693406,
+    "health": 42742,
+    "tech": 24574,
+    "crypto": 10169,
+    "industrial": 4888,
+    "fintech": 4618,
+    "trading": 2315,
+    "markets": 516
   },
   "top_countries": [
     {
       "country": "United States",
-      "jobs": 250849
+      "jobs": 250671
     },
     {
       "country": "United Kingdom",
-      "jobs": 15816
+      "jobs": 15852
     },
     {
       "country": "Canada",
-      "jobs": 14424
+      "jobs": 14409
     },
     {
       "country": "India",
-      "jobs": 12518
+      "jobs": 12503
     },
     {
       "country": "Germany",
-      "jobs": 12258
+      "jobs": 12266
     },
     {
       "country": "Netherlands",
-      "jobs": 9021
+      "jobs": 9032
     },
     {
       "country": "Singapore",
-      "jobs": 8576
+      "jobs": 8578
     },
     {
       "country": "France",
-      "jobs": 4877
+      "jobs": 4905
     },
     {
       "country": "China",
-      "jobs": 4120
+      "jobs": 4136
     },
     {
       "country": "Australia",
-      "jobs": 3972
+      "jobs": 3987
     },
     {
       "country": "Mexico",
-      "jobs": 3732
+      "jobs": 3729
     },
     {
       "country": "Japan",
-      "jobs": 3548
+      "jobs": 3568
     },
     {
       "country": "Philippines",
-      "jobs": 3506
+      "jobs": 3519
     },
     {
       "country": "Greece",
-      "jobs": 3076
+      "jobs": 3086
     },
     {
       "country": "Spain",
-      "jobs": 2933
+      "jobs": 2946
     },
     {
       "country": "Malaysia",
-      "jobs": 2848
+      "jobs": 2870
     },
     {
       "country": "Poland",
-      "jobs": 2771
+      "jobs": 2783
     },
     {
       "country": "Brazil",
-      "jobs": 2748
+      "jobs": 2758
     },
     {
       "country": "Thailand",
-      "jobs": 2530
+      "jobs": 2549
     },
     {
       "country": "Ireland",
-      "jobs": 2074
+      "jobs": 2087
     },
     {
       "country": "Italy",
@@ -117,15 +117,15 @@
     },
     {
       "country": "Saudi Arabia",
-      "jobs": 1922
+      "jobs": 1924
     },
     {
       "country": "United Arab Emirates",
-      "jobs": 1842
+      "jobs": 1852
     },
     {
       "country": "Taiwan",
-      "jobs": 1691
+      "jobs": 1695
     },
     {
       "country": "Belgium",
@@ -133,27 +133,27 @@
     },
     {
       "country": "Portugal",
-      "jobs": 1605
+      "jobs": 1617
     },
     {
       "country": "Indonesia",
-      "jobs": 1551
-    },
-    {
-      "country": "Colombia",
-      "jobs": 1533
+      "jobs": 1562
     },
     {
       "country": "South Korea",
-      "jobs": 1530
+      "jobs": 1540
+    },
+    {
+      "country": "Colombia",
+      "jobs": 1529
     },
     {
       "country": "Switzerland",
-      "jobs": 1391
+      "jobs": 1384
     }
   ],
   "notable": {
-    "kalshi": 73,
+    "kalshi": 72,
     "polymarket": 30
   },
   "shards": [
