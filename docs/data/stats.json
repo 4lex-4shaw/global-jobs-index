@@ -1,63 +1,63 @@
 {
-  "generated_at": "2026-12-25T14:22:51+00:00",
-  "open_jobs": 783982,
-  "closed_jobs": 144320,
-  "open_postings": 872176,
-  "closed_postings": 186275,
-  "companies": 11547,
+  "generated_at": "2026-12-26T14:20:11+00:00",
+  "open_jobs": 783861,
+  "closed_jobs": 144774,
+  "open_postings": 872039,
+  "closed_postings": 187005,
+  "companies": 11546,
   "countries": 209,
-  "observations": 279238,
-  "with_pay": 28963,
-  "remote_jobs": 53513,
+  "observations": 278482,
+  "with_pay": 28961,
+  "remote_jobs": 53516,
   "postings_by_source": {
-    "workday": 589794,
-    "greenhouse": 131869,
+    "workday": 589713,
+    "greenhouse": 131921,
     "workable": 53037,
-    "ashby": 46230,
-    "recruitee": 17135,
-    "smartrecruiters": 9820,
-    "personio": 8813,
+    "ashby": 46207,
+    "recruitee": 17139,
+    "smartrecruiters": 9733,
+    "personio": 8814,
     "rippling": 8123,
-    "lever": 7355
+    "lever": 7352
   },
   "jobs_by_sector": {
-    "other": 693814,
+    "other": 693755,
     "health": 43595,
-    "tech": 24855,
-    "crypto": 10202,
-    "fintech": 4468,
-    "industrial": 4239,
+    "tech": 24865,
+    "crypto": 10203,
+    "fintech": 4461,
+    "industrial": 4173,
     "trading": 2309,
     "markets": 500
   },
   "top_countries": [
     {
       "country": "United States",
-      "jobs": 251339
+      "jobs": 251335
     },
     {
       "country": "United Kingdom",
-      "jobs": 15877
+      "jobs": 15876
     },
     {
       "country": "Canada",
-      "jobs": 14498
+      "jobs": 14489
     },
     {
       "country": "India",
-      "jobs": 12390
+      "jobs": 12384
     },
     {
       "country": "Germany",
-      "jobs": 12329
+      "jobs": 12330
     },
     {
       "country": "Netherlands",
-      "jobs": 9081
+      "jobs": 9072
     },
     {
       "country": "Singapore",
-      "jobs": 8628
+      "jobs": 8626
     },
     {
       "country": "France",
@@ -65,15 +65,11 @@
     },
     {
       "country": "Australia",
-      "jobs": 4033
+      "jobs": 4037
     },
     {
       "country": "Mexico",
-      "jobs": 3707
-    },
-    {
-      "country": "China",
-      "jobs": 3618
+      "jobs": 3705
     },
     {
       "country": "Japan",
@@ -81,7 +77,11 @@
     },
     {
       "country": "Philippines",
-      "jobs": 3547
+      "jobs": 3551
+    },
+    {
+      "country": "China",
+      "jobs": 3546
     },
     {
       "country": "Greece",
@@ -89,11 +89,11 @@
     },
     {
       "country": "Spain",
-      "jobs": 2988
+      "jobs": 2984
     },
     {
       "country": "Malaysia",
-      "jobs": 2891
+      "jobs": 2890
     },
     {
       "country": "Poland",
@@ -101,7 +101,7 @@
     },
     {
       "country": "Brazil",
-      "jobs": 2764
+      "jobs": 2762
     },
     {
       "country": "Thailand",
@@ -109,19 +109,19 @@
     },
     {
       "country": "Ireland",
-      "jobs": 2070
+      "jobs": 2076
     },
     {
       "country": "Italy",
-      "jobs": 2048
+      "jobs": 2049
     },
     {
       "country": "Saudi Arabia",
-      "jobs": 1942
+      "jobs": 1940
     },
     {
       "country": "United Arab Emirates",
-      "jobs": 1910
+      "jobs": 1911
     },
     {
       "country": "Taiwan",
